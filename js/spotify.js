@@ -89,5 +89,22 @@ export const sp = {
   devices(){ return this.json('/me/player/devices'); },
   play(body){ return this.api('/me/player/play' + devQ(), { method:'PUT', body: body ? JSON.stringify(body) : undefined }); },
   pause(){ return this.api('/me/player/pause' + devQ(), { method:'PUT' }); },
-  seek(ms){ return this.api('/me/player/seek?position_ms=' + Math.round(ms) + devQ('&'), { method:'PUT' }); }
+  seek(ms){ return this.api('/me/player/seek?position_ms=' + Math.round(ms) + devQ('&'), { method:'PUT' }); },
+
+  /* Start a track at a position. Some devices (notably Android tablets, or a
+     device that wasn't active yet) ignore position_ms and start from 0:00,
+     so wait for the track to load, check where it really is, and seek if off. */
+  async playAt(uri, ms){
+    ms = Math.max(0, Math.round(ms));
+    await this.play({ uris:[uri], position_ms: ms });
+    const id = uri.split(':').pop(), t0 = Date.now();
+    while (Date.now() - t0 < 4000) {
+      await new Promise(r => setTimeout(r, 300));
+      const j = await this.nowPlaying().catch(() => null);
+      if (!j || !j.item || j.item.id !== id) continue;           // not loaded yet
+      if (Math.abs((j.progress_ms || 0) - ms) > 1500) await this.seek(ms);
+      return;
+    }
+    await this.seek(ms);   // never confirmed the track; seek anyway as a best effort
+  }
 };

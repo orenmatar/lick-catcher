@@ -142,7 +142,7 @@ async function playLoop(){
   const reps = parseInt(settings.reps, 10) || 0;
   let i = 0;
   try {
-    await sp.play({ uris:[l.uri], position_ms: l.startMs });
+    await sp.playAt(l.uri, l.startMs);
     while (loop === token) {
       const cur = current() || l;            // pick up trims made while looping
       const len = cur.endMs - cur.startMs;
@@ -180,7 +180,7 @@ async function listenFrom(ms){
   const token = { kind:'listen' }; loop = token; setButtons();
   resetBar();
   try {
-    await sp.play({ uris:[l.uri], position_ms: Math.round(ms) });
+    await sp.playAt(l.uri, ms);
     if (loop !== token) return;
     startPlayhead(ms);
     setStage('listen', 'LISTENING', 'From ' + fmt(ms) + ' · tap ⌖ Now to mark an edge');
