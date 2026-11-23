@@ -80,13 +80,11 @@ h2{font-size:15px;text-transform:uppercase;letter-spacing:.12em;color:var(--mute
 .edges{display:grid;gap:10px}
 @media (min-width:520px){.edges{grid-template-columns:1fr 1fr}}
 .edge{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:10px}
-.edge-top{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.edge-top{display:flex;align-items:center;gap:8px}
 .edge .lbl{color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.08em}
 .edge input.time{width:88px;min-height:40px;padding:6px;text-align:center;font-weight:600;color:var(--brass);font-variant-numeric:tabular-nums;background:var(--bg)}
 .edge .mark{margin-left:auto;min-height:40px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface);cursor:pointer;white-space:nowrap}
-.nudge{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-.nudge button{min-height:44px;padding:6px 4px;border-radius:8px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-variant-numeric:tabular-nums}
-.nudge button:active,.edge .mark:active{background:var(--line)}
+.edge .mark:active{background:var(--line)}
 .lenrow{justify-content:space-between;margin:10px 0 14px;font-size:14px}
 .lenrow b{color:var(--brass);font-variant-numeric:tabular-nums}
 #saveState{color:var(--muted)}

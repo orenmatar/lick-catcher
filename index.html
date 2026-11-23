@@ -63,7 +63,6 @@
                 <input type="text" class="time" inputmode="decimal" autocomplete="off" aria-label="Start time">
                 <button class="mark" title="Set the start to where Spotify is playing now">⌖ Now</button>
               </div>
-              <div class="nudge"><button data-d="-1000">−1</button><button data-d="-250">−¼</button><button data-d="250">+¼</button><button data-d="1000">+1</button></div>
             </div>
             <div class="edge" data-edge="endMs">
               <div class="edge-top">
@@ -71,7 +70,6 @@
                 <input type="text" class="time" inputmode="decimal" autocomplete="off" aria-label="End time">
                 <button class="mark" title="Set the end to where Spotify is playing now">⌖ Now</button>
               </div>
-              <div class="nudge"><button data-d="-1000">−1</button><button data-d="-250">−¼</button><button data-d="250">+¼</button><button data-d="1000">+1</button></div>
             </div>
           </div>
           <div class="row lenrow">
@@ -81,13 +79,13 @@
           <div class="opts">
             <label class="f">Break between repeats
               <select id="gapSel">
+                <option value="same">Same length as lick</option>
                 <option value="0">No break</option>
                 <option value="2">2 s</option>
                 <option value="4">4 s</option>
                 <option value="6">6 s</option>
                 <option value="8">8 s</option>
                 <option value="12">12 s</option>
-                <option value="same">Same as lick (call &amp; response)</option>
               </select>
             </label>
             <label class="f">Repeats

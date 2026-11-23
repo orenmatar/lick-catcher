@@ -45,12 +45,6 @@ function saveEdges(l, startMs, endMs){
   if (startMs === l.startMs && endMs === l.endMs) return;
   store.edit(l.id, { startMs, endMs });   // applies locally now, syncs in the background
 }
-/* ± buttons: move one edge, never past the other */
-function nudge(edge, d){
-  const l = current(); if (!l) return;
-  if (edge === 'startMs') saveEdges(l, clamp(l.startMs + d, 0, l.endMs - MIN_LEN), l.endMs);
-  else saveEdges(l, l.startMs, clamp(l.endMs + d, l.startMs + MIN_LEN, maxMs(l)));
-}
 /* typed or "Now": set one edge exactly; if it crosses the other, carry the other along (same length) */
 function setEdge(edge, ms){
   const l = current(); if (!l) return;
@@ -218,7 +212,6 @@ export function initPractice(){
 
   $$('.edge').forEach(box => {
     const edge = box.dataset.edge, inp = $('.time', box);
-    $('.nudge', box).addEventListener('click', e => { const b = e.target.closest('button'); if (b) nudge(edge, +b.dataset.d); });
     $('.mark', box).addEventListener('click', () => markNow(edge));
     inp.addEventListener('keydown', e => { if (e.key === 'Enter') inp.blur(); if (e.key === 'Escape') { inp.value = ''; inp.blur(); } });
     inp.addEventListener('blur', () => {

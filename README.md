@@ -11,7 +11,7 @@ Catch jazz licks from Spotify on your phone with one tap, then practice them on 
 - **Trim:** the timeline under the lick shows a few seconds either side of it.
   - Drag a handle to move the start or end, or drag the shaded part to move the whole lick.
   - Tap anywhere on the timeline to listen from that point, then press **⌖ Now** to set an edge exactly where Spotify is.
-  - The ±¼ s and ±1 s buttons fine-tune each edge, and you can type a time such as `1:23.4`.
+  - You can also type a time such as `1:23.4`.
 - **Saving:** every change (trim, note, delete) is saved on the device at once and synced to the cloud in the background. The status next to *Length* says *Saving…*, *Saved ✓*, or *Saved on this device · will sync* when you're offline. Unsynced changes retry when the connection returns or the app is reopened.
 - **Storage:** all licks live in one JSON file in a private GitHub Gist, so every device sees the same library. Tokens stay in each browser's `localStorage`.
 
