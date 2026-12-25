@@ -36,7 +36,7 @@
   <!-- PRACTICE -->
   <section id="practice">
     <div class="practice">
-      <div>
+      <div class="lib">
         <div class="row" style="justify-content:space-between;margin-bottom:10px">
           <h2 style="margin:0">Your licks <span class="muted" id="count"></span></h2>
           <button class="btn ghost" id="syncBtn" title="Reload from cloud">↻ Sync</button>
@@ -46,7 +46,7 @@
       <div class="card player" id="player">
         <div class="empty" id="noSel">Pick a lick to practice.</div>
         <div id="pl" hidden>
-          <div class="row" style="gap:12px;align-items:flex-start">
+          <div class="row pl-head" style="gap:12px;align-items:flex-start">
             <img id="plCover" alt="" style="width:64px;height:64px;border-radius:8px;object-fit:cover;background:var(--surface2)">
             <div class="grow">
               <h3 id="plTitle"></h3>
@@ -54,6 +54,18 @@
               <div class="small" style="color:var(--teal)" id="plNote"></div>
             </div>
           </div>
+          <div class="transport">
+            <div class="stage" id="stage">
+              <div class="ph" id="phase">Ready</div>
+              <div class="sub" id="phaseSub">&nbsp;</div>
+              <div class="prog"><i id="bar"></i></div>
+            </div>
+            <div class="playrow">
+              <button class="btn primary" id="playBtn">▶ Play loop</button>
+              <button class="btn" id="stopBtn" disabled>■ Stop</button>
+            </div>
+          </div>
+          <div class="pl-body">
           <div class="tl" id="timeline" aria-label="Lick timeline"></div>
           <div class="tl-hint muted small">Drag the handles to trim, or the shaded part to move the lick. Tap anywhere to listen from there.</div>
           <div class="edges">
@@ -104,19 +116,11 @@
               </div>
             </label>
           </div>
-          <div class="stage" id="stage">
-            <div class="ph" id="phase">Ready</div>
-            <div class="sub" id="phaseSub">&nbsp;</div>
-            <div class="prog"><i id="bar"></i></div>
-          </div>
-          <div class="playrow">
-            <button class="btn primary" id="playBtn">▶ Play loop</button>
-            <button class="btn" id="stopBtn" disabled>■ Stop</button>
-          </div>
           <div class="row" style="margin-top:12px;justify-content:space-between">
             <button class="btn ghost" id="noteBtn">✎ Note</button>
             <a class="btn ghost" id="openSp" target="_blank" rel="noopener" style="text-decoration:none">Open in Spotify</a>
             <button class="btn ghost danger" id="delBtn">Delete</button>
+          </div>
           </div>
         </div>
       </div>

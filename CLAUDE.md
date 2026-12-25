@@ -28,6 +28,7 @@ Personal jazz practice app. Read README.md for the user-facing picture and the f
 - **Trim timeline** (`timeline.js`): a zoomed view around the lick.
   - Dragging fires `onDrag` for display only and commits once on release through `onCommit`. A tap calls `onSeek` (listen from there).
   - The view is frozen while dragging.
+- **Practice layout:** from 820px wide the page itself doesn't scroll (`body[data-tab=practice]`); the lick list and the player settings (`.pl-body`) scroll separately, and Play/Stop (`.transport`) stays pinned. Below 820px the page scrolls and `.transport` is sticky under the header (`--header-h`, set in `main.js`).
 - **Quick mode:** the URL hash `#quick` saves a lick on load and when the tab becomes visible again. This backs the Android home-screen shortcut.
 
 ## Conventions

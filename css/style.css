@@ -59,11 +59,34 @@ h2{font-size:15px;text-transform:uppercase;letter-spacing:.12em;color:var(--mute
 
 /* Practice */
 .practice{display:grid;gap:16px}
-@media (min-width:820px){.practice{grid-template-columns:1fr 1.1fr;align-items:start}.player{position:sticky;top:76px}}
+.practice>*{min-width:0}
+.player{scroll-margin-top:calc(var(--header-h,57px) + 10px)}
+.transport{background:var(--surface);padding:12px 0}
+/* Stacked layout: Play/Stop stay under the header while trimming */
+@media (max-width:819px) and (min-height:600px){.transport{position:sticky;top:var(--header-h,57px);z-index:4}}
+/* Side by side: the page itself doesn't scroll; the list and the player each do */
+@media (min-width:820px){
+  body[data-tab=practice]{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+  body[data-tab=practice] header{flex:none}
+  body[data-tab=practice] main{flex:1;min-height:0;width:100%}
+  #practice.on,.practice{height:100%}
+  .practice{grid-template-columns:1fr 1.1fr;grid-template-rows:minmax(0,1fr)}
+  .lib{display:flex;flex-direction:column;min-height:0}
+  #library{flex:1;min-height:0}
+  #library>*{flex:none}
+  #library,.player,.pl-body{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+}
+/* ...and when there's height for it, title and Play/Stop are pinned and only the settings below scroll */
+@media (min-width:820px) and (min-height:560px){
+  .player{overflow:hidden}
+  #pl:not([hidden]){height:100%;display:flex;flex-direction:column}
+  .pl-head,.transport{flex:none}
+  .pl-body{flex:1;min-height:0}
+}
 .player h3{margin:0;font-size:19px}
 
 /* Trim: timeline */
-.tl{position:relative;height:68px;margin:16px 0 4px;background:var(--surface2);border:1px solid var(--line);border-radius:10px;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:pointer}
+.tl{position:relative;height:68px;margin:4px 0;background:var(--surface2);border:1px solid var(--line);border-radius:10px;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:pointer}
 .tl.grabbing{cursor:grabbing}
 .tl-ticks{position:absolute;inset:0;pointer-events:none}
 .tl-ticks i{position:absolute;bottom:0;width:1px;height:7px;background:var(--line)}
@@ -94,7 +117,7 @@ h2{font-size:15px;text-transform:uppercase;letter-spacing:.12em;color:var(--mute
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 14px}
 label.f{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
 select,input[type=text],input[type=password]{background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:10px;min-height:44px;width:100%}
-.stage{border-radius:12px;padding:18px;text-align:center;background:var(--surface2);border:1px solid var(--line);margin-bottom:12px}
+.stage{border-radius:12px;padding:10px 14px;text-align:center;background:var(--surface2);border:1px solid var(--line);margin-bottom:8px}
 .stage .ph{font-size:28px;font-weight:700;letter-spacing:.06em}
 .stage.listen .ph{color:var(--brass)}
 .stage.turn .ph{color:var(--teal)}

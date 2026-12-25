@@ -15,6 +15,7 @@ const syncNow = () => settings.ghToken ? store.sync().catch(e => toast(e.message
 function showTab(name){
   $$('nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === name));
   $$('main section').forEach(s => s.classList.toggle('on', s.id === name));
+  document.body.dataset.tab = name;   // CSS gives Practice its own scroll panes
   LS.set('tab', name);
   if (name === 'catch') startNowPlaying(); else stopNowPlaying();
   if (name === 'practice') {
@@ -40,6 +41,9 @@ initLists((id, fromRecent) => {
   if (fromRecent) showTab('practice');
   else if (window.innerWidth < 820) $('#player').scrollIntoView({ behavior:'smooth', block:'start' });
 });
+
+/* the header wraps to two rows on phones; CSS needs its height to stick things below it */
+new ResizeObserver(() => document.documentElement.style.setProperty('--header-h', $('header').offsetHeight + 'px')).observe($('header'));
 
 /* retry queued changes when the connection comes back */
 window.addEventListener('online', () => { if (store.unsynced()) store.later(0); });
